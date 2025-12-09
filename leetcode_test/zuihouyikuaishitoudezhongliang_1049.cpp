@@ -1,0 +1,27 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <algorithm>
+using namespace std;
+class Solution
+{
+public:
+    int lastStoneWeight(vector<int> &stones)
+    {
+        vector<int> dp(15001, 0);
+        int sum = 0;
+        for (int num : stones)
+        {
+            sum += num;
+        }
+        int target = sum / 2;
+        for (int i = 0; i < stones.size(); i++)
+        {
+            for (int j = target; j >= stones[i]; j--)
+            {
+                dp[j] = max(dp[j], dp[j - stones[i]] + stones[i]);
+            }
+        }
+        return sum - 2 * dp[target];
+    }
+};
